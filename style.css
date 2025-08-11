@@ -1,0 +1,181 @@
+/* Save as: styles.css
+   Cyberpunk style variables, parallax helpers, glitch, scanlines, neon buttons, card effects and responsive tweaks.
+*/
+
+/* -------------------- Theme variables -------------------- */
+:root{
+  --base: #0E0E0F;
+  --accent-dark: #1A1A1C;
+  --neonCyan: #00FFF7;
+  --neonPink: #FF00FF;
+  --neonPurple: #9D00FF;
+  --subtleGray: #565869;
+  --glass: rgba(255,255,255,0.03);
+}
+
+/* Light-mode overrides (toggle with .light-mode on body) */
+body.light-mode {
+  --base: #F7F7FB;
+  --neonCyan: #007f6b;
+  --neonPink: #a0007f;
+  --subtleGray: #5a5a6a;
+}
+
+/* Basic resets */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Orbitron, 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:#fff;background:var(--base)}
+
+/* Utility text colors (used in HTML) */
+.text-subtleGray{ color:var(--subtleGray) }
+.text-neonCyan{ color:var(--neonCyan) }
+.text-neonPink{ color:var(--neonPink) }
+
+/* -------------------- Scanlines & Noise overlay -------------------- */
+#scanlines{
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255,255,255,0.02) 0px,
+    rgba(255,255,255,0.02) 1px,
+    rgba(0,0,0,0.02) 2px,
+    rgba(0,0,0,0.02) 3px
+  );
+  mix-blend-mode:overlay;
+  pointer-events:none;
+}
+
+/* -------------------- Parallax helpers -------------------- */
+.parallax-layer{ background-position:center; background-size:cover; background-repeat:no-repeat; will-change:transform; }
+.parallax-band{ background-attachment:fixed; background-size:cover; background-position:center; filter:grayscale(0.05) contrast(0.9) saturate(1.05); }
+
+/* -------------------- Glitch heading -------------------- */
+.glitch{ position:relative; font-weight:800; color:#fff; letter-spacing:-1px; display:inline-block; }
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position:absolute; left:0; top:0; width:100%; overflow:hidden;
+  pointer-events:none;
+}
+.glitch::before { color:var(--neonPink); z-index:1; clip-path:polygon(0 0,100% 0,100% 70%,0 75%); transform:translate(2px,-2px); opacity:0.88; mix-blend-mode:screen; }
+.glitch::after  { color:var(--neonCyan); z-index:2; clip-path:polygon(0 30%,100% 25%,100% 100%,0 100%); transform:translate(-2px,2px); opacity:0.82; mix-blend-mode:screen; }
+
+/* optional tiny slice animation for extra glitchy feel */
+@keyframes slice {
+  0% { transform:translateY(0) }
+  50% { transform:translateY(-6px) }
+  100% { transform:translateY(0) }
+}
+.glitch-slice{ display:block; animation: slice 2.1s infinite linear }
+
+/* -------------------- Typewriter cursor -------------------- */
+#cursor{ display:inline-block; color:var(--neonCyan); margin-left:4px; font-weight:600; }
+.blink{ animation:blink 1s steps(2,start) infinite; }
+@keyframes blink{ 50%{ opacity:0 } }
+
+/* -------------------- Buttons -------------------- */
+.btn-neon{
+  background: linear-gradient(90deg, var(--neonCyan), var(--neonPink));
+  color: #000;
+  box-shadow: 0 6px 24px rgba(0,255,247,0.07), 0 0 40px rgba(255,0,255,0.05);
+  display:inline-block;
+}
+.btn-outline{
+  border:1px solid rgba(0,255,247,0.12); color:#fff;
+}
+
+/* -------------------- Project card hover / sheen -------------------- */
+.project-card{
+  transition: transform .45s cubic-bezier(.2,.9,.3,1), box-shadow .45s;
+  background-clip: padding-box;
+}
+.project-card:hover{ transform:translateY(-10px) scale(1.01); box-shadow:0 20px 60px rgba(0,0,0,0.6) }
+.scan-sheen{ mix-blend-mode:screen; }
+
+/* -------------------- Skill item -------------------- */
+.skill-item{ transition: transform .35s ease, box-shadow .35s ease; }
+.skill-item:hover{ transform:translateY(-6px) scale(1.03); box-shadow:0 20px 40px rgba(0,255,247,0.04); border-color:rgba(0,255,247,0.18) }
+
+/* -------------------- Canvas helpers -------------------- */
+#holo-grid, #particles{ pointer-events:none; display:block }
+
+/* -------------------- Floating label (contact form) -------------------- */
+/* Note: inputs use placeholder=" " so :placeholder-shown works */
+input:placeholder-shown + label, textarea:placeholder-shown + label{
+  transform:translateY(0);
+  font-size:0.95rem;
+  top:0.75rem;
+}
+input:not(:placeholder-shown) + label,
+textarea:not(:placeholder-shown) + label,
+input:focus + label, textarea:focus + label{
+  transform:translateY(-1.6rem);
+  font-size:0.75rem;
+  color:var(--neonCyan);
+}
+
+/* -------------------- Accessibility (focus outline) -------------------- */
+:focus{ outline:2px dashed rgba(0,255,247,0.18); outline-offset:3px }
+
+/* -------------------- Responsive tweaks -------------------- */
+@media (max-width:768px){
+  .glitch{ font-size:48px }
+  .project-media{ height:12rem }
+}
+
+
+
+
+
+
+
+
+
+
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Parallax layers */
+.parallax-layer {
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+}
+
+.layer-bg {
+    background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80');
+    z-index: -3;
+}
+
+.layer-grid {
+    background-image: url('https://www.transparenttextures.com/patterns/dark-matter.png');
+    opacity: 0.2;
+    z-index: -2;
+}
+
+.layer-city {
+    background-image: url('https://images.unsplash.com/photo-1505843186271-1b4b7c2d3c6a?auto=format&fit=crop&w=1500&q=80');
+    z-index: -1;
+}
+
+/* Hologram Card Hover */
+.hologram-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.hologram-card::before {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(16, 163, 127, 0) 0%, rgba(16, 163, 127, 0.5) 50%, rgba(16, 163, 127, 0) 100%);
+    animation: scan 2s linear infinite;
+}
+
+@keyframes scan {
+    0% { top: -100%; }
+    100% { top: 100%; }
+}

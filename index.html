@@ -1,0 +1,262 @@
+<!-- Save as: index.html
+     Cyberpunk Parallax Portfolio (full single-page HTML)
+     Uses Tailwind CDN for utilities and a separate styles.css + script.js.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BLADE — Cyberpunk Portfolio</title>
+
+  <!-- Tailwind CDN (fast prototyping). For production, compile Tailwind. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tiny Tailwind config to reference the cyber fonts & colors in utilities if needed -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cyber: ['Orbitron', 'Poppins', 'sans-serif'],
+          },
+          colors: {
+            neonCyan: '#00FFF7',
+            neonPink: '#FF00FF',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Small inline for smooth scroll first paint -->
+  <style>html{scroll-behavior:smooth;}</style>
+</head>
+<body style="background:var(--base)" class="font-cyber text-white">
+
+  <!-- SCANLINES (overlay) -->
+  <div id="scanlines" class="pointer-events-none fixed inset-0 z-50"></div>
+
+  <!-- STICKY NAVBAR -->
+  <header id="site-header" class="fixed w-full z-40">
+    <nav class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3 bg-black/20 backdrop-blur-sm rounded-b-md transition-all">
+      <div class="flex items-center gap-4">
+        <div class="text-neonCyan font-bold text-lg tracking-wider">NEONPORT</div>
+        <div class="hidden md:flex gap-6 text-sm text-subtleGray">
+          <a href="#about" class="hover:text-neonPink transition">About</a>
+          <a href="#projects" class="hover:text-neonPink transition">Projects</a>
+          <a href="#skills" class="hover:text-neonPink transition">Skills</a>
+          <a href="#contact" class="hover:text-neonPink transition">Contact</a>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button id="dark-toggle" class="text-sm px-3 py-1 rounded bg-white/5 hover:bg-white/10 transition">Theme</button>
+        <a href="#contact" class="text-sm px-4 py-2 rounded border border-neonCyan hover:bg-neonCyan/10 transition">Hire</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section id="hero" class="relative h-screen flex items-center justify-center overflow-hidden">
+      <!-- Background parallax layers -->
+      <div id="parallax-layer-back" class="absolute inset-0 -z-20 parallax-layer"
+           style="background-image:url('https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=2000&q=80');"></div>
+
+      <div id="parallax-layer-mid" class="absolute inset-0 -z-15 parallax-layer"
+           style="background-image:url('https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=2000&q=80'); mix-blend-mode:screen; opacity:0.82"></div>
+
+      <!-- Holographic grid (canvas) -->
+      <canvas id="holo-grid" class="absolute bottom-0 left-0 w-full h-1/2 -z-10"></canvas>
+
+      <!-- Particles (canvas) -->
+      <canvas id="particles" class="absolute inset-0 -z-12"></canvas>
+
+      <!-- Foreground content -->
+      <div class="relative z-10 text-center px-6">
+        <!-- Glitch heading -->
+        <h1 id="hero-title" class="glitch text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight mb-4"
+            data-text="BLADE">BLADE</h1>
+
+        <!-- Typewriter tagline + cursor -->
+        <div class="mt-4 mb-6 text-neonCyan text-lg md:text-2xl">
+          <span id="typewriter" class="font-medium"></span><span id="cursor" class="blink">_</span>
+        </div>
+
+        <!-- CTA -->
+        <div class="flex gap-4 justify-center">
+          <a href="#projects" class="btn-neon px-6 py-3 rounded-lg font-semibold">View Work</a>
+          <a href="#contact" class="btn-outline px-6 py-3 rounded-lg">Contact</a>
+        </div>
+      </div>
+
+      <!-- vignette / mood -->
+      <div class="absolute inset-0 -z-5 pointer-events-none"
+           style="background:linear-gradient(180deg,rgba(0,0,0,0.05),rgba(0,0,0,0.6));mix-blend-mode:multiply;"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="relative py-20 md:py-28">
+      <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
+        <div class="order-2 md:order-1">
+          <h2 class="text-neonPink text-3xl font-bold mb-4">About</h2>
+          <p class="text-subtleGray leading-relaxed mb-6">
+            I craft immersive web interfaces blending neon design language with performant, accessible code.
+            I love layering visuals to create depth and motion.
+          </p>
+          <ul class="grid grid-cols-2 gap-3 text-sm text-white/80">
+            <li>• Frontend Engineering</li>
+            <li>• Interactive UI</li>
+            <li>• WebGL & Canvas</li>
+            <li>• Performance-first</li>
+          </ul>
+        </div>
+
+        <div class="order-1 md:order-2 flex justify-center">
+          <div class="w-64 h-64 md:w-80 md:h-80 rounded-xl overflow-hidden border border-neonCyan/30 relative hover:scale-105 transition">
+            <img src="https://via.placeholder.com/600x600.png?text=Profile" alt="Profile" class="w-full h-full object-cover">
+            <div class="absolute inset-0 pointer-events-none bg-gradient-to-tr from-transparent via-white/5 to-transparent mix-blend-screen"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="relative py-24">
+      <div class="parallax-band absolute inset-0 -z-20"
+           style="background-image:url('https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=2000&q=80');"></div>
+
+      <div class="max-w-7xl mx-auto px-6 text-center">
+        <h2 class="text-neonPink text-3xl font-bold mb-10">Projects</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Card 1 -->
+          <article class="project-card group bg-black/40 backdrop-blur-sm rounded-xl overflow-hidden border border-neonCyan/10">
+            <div class="project-media h-48 overflow-hidden relative">
+              <img src="https://via.placeholder.com/800x500.png?text=Neon+City+Dashboard" alt="Project" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700">
+              <div class="scan-sheen absolute inset-y-0 left-[-20%] w-20 bg-gradient-to-r from-transparent via-neonCyan/30 to-transparent transform rotate-6 opacity-0 group-hover:opacity-100 transition-all duration-700"></div>
+            </div>
+            <div class="p-5 text-left">
+              <h3 class="text-neonCyan font-semibold">Neon City Dashboard</h3>
+              <p class="text-subtleGray text-sm mt-2">An admin dashboard styled as a living neon city — realtime charts, glass panels.</p>
+              <div class="mt-4 flex gap-3">
+                <a class="px-3 py-1 text-xs border border-neonCyan/30 rounded hover:bg-neonCyan/10 transition">View</a>
+                <a class="px-3 py-1 text-xs border border-neonPink/30 rounded hover:bg-neonPink/10 transition">Source</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="project-card group bg-black/40 backdrop-blur-sm rounded-xl overflow-hidden border border-neonCyan/10">
+            <div class="project-media h-48 overflow-hidden relative">
+              <img src="https://via.placeholder.com/800x500.png?text=Hologram+Portfolio" alt="Project" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700">
+              <div class="scan-sheen absolute inset-y-0 left-[-20%] w-20 bg-gradient-to-r from-transparent via-neonPink/30 to-transparent transform rotate-6 opacity-0 group-hover:opacity-100 transition-all duration-700"></div>
+            </div>
+            <div class="p-5 text-left">
+              <h3 class="text-neonCyan font-semibold">Hologram Portfolio</h3>
+              <p class="text-subtleGray text-sm mt-2">A 3D-feeling portfolio with layered depth and animated holographic transitions.</p>
+              <div class="mt-4 flex gap-3">
+                <a class="px-3 py-1 text-xs border border-neonCyan/30 rounded hover:bg-neonCyan/10 transition">View</a>
+                <a class="px-3 py-1 text-xs border border-neonPink/30 rounded hover:bg-neonPink/10 transition">Source</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="project-card group bg-black/40 backdrop-blur-sm rounded-xl overflow-hidden border border-neonCyan/10">
+            <div class="project-media h-48 overflow-hidden relative">
+              <img src="https://via.placeholder.com/800x500.png?text=Cyberpunk+Shop+UI" alt="Project" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700">
+              <div class="scan-sheen absolute inset-y-0 left-[-20%] w-20 bg-gradient-to-r from-transparent via-neonPurple/30 to-transparent transform rotate-6 opacity-0 group-hover:opacity-100 transition-all duration-700"></div>
+            </div>
+            <div class="p-5 text-left">
+              <h3 class="text-neonCyan font-semibold">Cyberpunk Shop UI</h3>
+              <p class="text-subtleGray text-sm mt-2">A futuristic e-commerce concept with neon product cards and animated filters.</p>
+              <div class="mt-4 flex gap-3">
+                <a class="px-3 py-1 text-xs border border-neonCyan/30 rounded hover:bg-neonCyan/10 transition">View</a>
+                <a class="px-3 py-1 text-xs border border-neonPink/30 rounded hover:bg-neonPink/10 transition">Source</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="py-16 bg-black/10">
+      <div class="max-w-6xl mx-auto px-6 text-center">
+        <h2 class="text-neonPink text-2xl font-bold mb-8">Skills</h2>
+        <div class="grid grid-cols-2 md:grid-cols-6 gap-6">
+          <div class="skill-item p-4 rounded-lg bg-black/40 border border-neonCyan/10 hover:scale-105 transition">
+            <img src="https://cdn-icons-png.flaticon.com/512/732/732212.png" class="mx-auto w-12 mb-2" alt="HTML">
+            <div class="text-xs text-subtleGray">HTML5</div>
+          </div>
+          <div class="skill-item p-4 rounded-lg bg-black/40 border border-neonCyan/10 hover:scale-105 transition">
+            <img src="https://cdn-icons-png.flaticon.com/512/732/732190.png" class="mx-auto w-12 mb-2" alt="CSS">
+            <div class="text-xs text-subtleGray">CSS3</div>
+          </div>
+          <div class="skill-item p-4 rounded-lg bg-black/40 border border-neonCyan/10 hover:scale-105 transition">
+            <img src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" class="mx-auto w-12 mb-2" alt="JS">
+            <div class="text-xs text-subtleGray">JavaScript</div>
+          </div>
+          <div class="skill-item p-4 rounded-lg bg-black/40 border border-neonCyan/10 hover:scale-105 transition">
+            <img src="https://cdn-icons-png.flaticon.com/512/919/919828.png" class="mx-auto w-12 mb-2" alt="Tailwind">
+            <div class="text-xs text-subtleGray">Tailwind</div>
+          </div>
+          <div class="skill-item p-4 rounded-lg bg-black/40 border border-neonCyan/10 hover:scale-105 transition">
+            <img src="https://cdn-icons-png.flaticon.com/512/919/919851.png" class="mx-auto w-12 mb-2" alt="React">
+            <div class="text-xs text-subtleGray">React</div>
+          </div>
+          <div class="skill-item p-4 rounded-lg bg-black/40 border border-neonCyan/10 hover:scale-105 transition">
+            <img src="https://cdn-icons-png.flaticon.com/512/5968/5968672.png" class="mx-auto w-12 mb-2" alt="Node">
+            <div class="text-xs text-subtleGray">Node</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-20">
+      <div class="max-w-3xl mx-auto px-6">
+        <h2 class="text-neonPink text-2xl font-bold mb-6 text-center">Get in touch</h2>
+        <form id="contact-form" class="grid gap-4">
+          <!-- Floating label pattern: input then label (CSS controls animation) -->
+          <div class="relative">
+            <input id="name" type="text" placeholder=" " required class="peer w-full bg-black/40 border border-neonCyan/10 rounded px-4 py-3 outline-none" />
+            <label for="name" class="absolute left-4 top-3 text-subtleGray text-sm transition-all pointer-events-none">Your name</label>
+          </div>
+
+          <div class="relative">
+            <input id="email" type="email" placeholder=" " required class="peer w-full bg-black/40 border border-neonCyan/10 rounded px-4 py-3 outline-none" />
+            <label for="email" class="absolute left-4 top-3 text-subtleGray text-sm transition-all pointer-events-none">Email</label>
+          </div>
+
+          <div class="relative">
+            <textarea id="message" rows="5" placeholder=" " required class="peer w-full bg-black/40 border border-neonCyan/10 rounded px-4 py-3 outline-none"></textarea>
+            <label for="message" class="absolute left-4 top-3 text-subtleGray text-sm transition-all pointer-events-none">Message</label>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-lg bg-gradient-to-r from-[#00fff7] to-[#ff00ff] text-black font-bold hover:scale-105 transition">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-8 text-center text-subtleGray">
+      <div class="max-w-6xl mx-auto px-6">
+        <p>&copy; <span id="year"></span> BLADE — Cyberpunk Portfolio</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- App script -->
+  <script src="script.js"></script>
+</body>
+</html>

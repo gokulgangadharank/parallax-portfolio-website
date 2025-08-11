@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyberpunk Portfolio</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cyber: ['Orbitron', 'sans-serif'],
+          },
+          colors: {
+            base: '#0E0E0F',
+            neonPink: '#ff00ff',
+            neonCyan: '#00fff7',
+            neonPurple: '#9d00ff',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .parallax {
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+    .neon-text {
+      text-shadow: 0 0 5px #ff00ff, 0 0 15px #ff00ff, 0 0 30px #ff00ff;
+    }
+    .neon-btn {
+      box-shadow: 0 0 5px #00fff7, 0 0 15px #00fff7, 0 0 30px #00fff7;
+    }
+    .glitch {
+      position: relative;
+      color: white;
+    }
+    .glitch::before, .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      width: 100%;
+      background: transparent;
+      clip: rect(0, 0, 0, 0);
+    }
+    .glitch::before {
+      left: 2px;
+      text-shadow: -2px 0 #ff00ff;
+      animation: glitch 2s infinite linear alternate-reverse;
+    }
+    .glitch::after {
+      left: -2px;
+      text-shadow: -2px 0 #00fff7;
+      animation: glitch 2s infinite linear alternate;
+    }
+    @keyframes glitch {
+      0% { clip: rect(42px, 9999px, 44px, 0); }
+      20% { clip: rect(12px, 9999px, 16px, 0); }
+      40% { clip: rect(85px, 9999px, 90px, 0); }
+      60% { clip: rect(12px, 9999px, 18px, 0); }
+      80% { clip: rect(52px, 9999px, 58px, 0); }
+      100% { clip: rect(12px, 9999px, 20px, 0); }
+    }
+    .scanlines {
+      pointer-events: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: repeating-linear-gradient(
+        rgba(255,255,255,0.03) 0px,
+        rgba(255,255,255,0.03) 1px,
+        transparent 2px,
+        transparent 3px
+      );
+      z-index: 50;
+    }
+  </style>
+</head>
+<body class="bg-base font-cyber text-white">
+
+  <!-- Scanline Overlay -->
+  <div class="scanlines"></div>
+
+  <!-- Navbar -->
+  <header class="fixed w-full top-0 z-40 bg-black bg-opacity-50 backdrop-blur-sm">
+    <nav class="flex justify-between items-center px-6 py-4">
+      <span class="text-neonCyan text-xl font-bold">NEONPORT</span>
+      <ul class="hidden md:flex space-x-6">
+        <li><a href="#about" class="hover:text-neonPink">About</a></li>
+        <li><a href="#projects" class="hover:text-neonPink">Projects</a></li>
+        <li><a href="#contact" class="hover:text-neonPink">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="parallax h-screen flex flex-col justify-center items-center text-center"
+    style="background-image: url('https://images.unsplash.com/photo-1553547270-0df3e3b8b9b6?auto=format&fit=crop&w=1650&q=80');">
+    <h1 class="glitch text-5xl md:text-7xl font-bold mb-4" data-text="BLADE">BLADE</h1>
+    <p class="neon-text text-lg md:text-2xl mb-6">Cyberpunk Web Developer</p>
+    <a href="#projects" class="neon-btn px-6 py-3 bg-neonCyan text-black font-bold rounded-lg hover:scale-105 transition">View Projects</a>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 px-6 md:px-20 bg-black bg-opacity-80">
+    <div class="max-w-5xl mx-auto text-center">
+      <h2 class="text-3xl text-neonPink font-bold mb-6">About Me</h2>
+      <p class="text-neonCyan leading-relaxed">
+        I create immersive, futuristic web experiences blending sleek design with high-tech visuals. My work lives at the intersection of art and code.
+      </p>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="parallax py-20"
+    style="background-image: url('https://images.unsplash.com/photo-1553547270-0df3e3b8b9b6?auto=format&fit=crop&w=1650&q=80');">
+    <div class="bg-black bg-opacity-70 py-10">
+      <div class="max-w-6xl mx-auto text-center">
+        <h2 class="text-3xl font-bold text-neonPink mb-10">Projects</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-black bg-opacity-70 rounded-lg p-4 hover:scale-105 transition neon-btn">
+            <img src="https://via.placeholder.com/400x250" alt="Project" class="mb-4">
+            <h3 class="text-neonCyan font-semibold">Neon City Dashboard</h3>
+          </div>
+          <div class="bg-black bg-opacity-70 rounded-lg p-4 hover:scale-105 transition neon-btn">
+            <img src="https://via.placeholder.com/400x250" alt="Project" class="mb-4">
+            <h3 class="text-neonCyan font-semibold">Hologram Portfolio</h3>
+          </div>
+          <div class="bg-black bg-opacity-70 rounded-lg p-4 hover:scale-105 transition neon-btn">
+            <img src="https://via.placeholder.com/400x250" alt="Project" class="mb-4">
+            <h3 class="text-neonCyan font-semibold">Cyberpunk Shop UI</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 px-6 md:px-20 bg-black bg-opacity-80">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-3xl font-bold text-neonPink mb-6">Contact</h2>
+      <form class="space-y-6">
+        <input type="text" placeholder="Name" class="w-full px-4 py-3 bg-black border border-neonPink text-white focus:outline-none focus:border-neonCyan">
+        <input type="email" placeholder="Email" class="w-full px-4 py-3 bg-black border border-neonPink text-white focus:outline-none focus:border-neonCyan">
+        <textarea placeholder="Message" rows="4" class="w-full px-4 py-3 bg-black border border-neonPink text-white focus:outline-none focus:border-neonCyan"></textarea>
+        <button class="neon-btn px-6 py-3 bg-neonCyan text-black font-bold rounded-lg hover:scale-105 transition">Send</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black bg-opacity-80 py-6 text-center text-neonCyan">
+    &copy; 2025 BLADE | Cyberpunk Portfolio
+  </footer>
+</body>
+</html>
